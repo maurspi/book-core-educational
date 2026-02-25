@@ -1,0 +1,34 @@
+package com.maurspi.book_core.api.contracts;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.api.response.LibroListadoResponse;
+import com.maurspi.book_core.entities.LibroEntity;
+
+import jakarta.validation.Valid;
+
+@RequestMapping("/v1/libros")
+public interface LibroContract { // Patrón Contract First. Defino el qué y como se llama desde afuera(http)
+
+    @PostMapping
+    public ResponseEntity<LibroEntity> crear(@RequestBody @Valid CrearLibroRequest crearLibroRequest);
+
+    @PutMapping("/{isbn}/prestar")
+    public ResponseEntity<LibroEntity> prestar(@PathVariable String isbn, @RequestParam String amigo);
+
+    @PutMapping("/{isbn}/devolver")
+    public ResponseEntity<LibroEntity> devolver(@PathVariable String isbn);
+
+    @GetMapping("/listar")
+    public List<LibroListadoResponse> listarTodos();
+}

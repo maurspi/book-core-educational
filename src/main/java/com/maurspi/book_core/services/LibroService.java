@@ -1,0 +1,58 @@
+package com.maurspi.book_core.services;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.entities.LibroEntity;
+import com.maurspi.book_core.entities.pk.LibroId;
+import com.maurspi.book_core.factory.impl.LibroCreator;
+import com.maurspi.book_core.repositories.LibroRepository;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+@Transactional
+@RequiredArgsConstructor
+@Service
+public class LibroService {
+
+    private final LibroRepository libroRepository; // final para que funque la anotación @RequiredArgsConstructor
+    private final LibroCreator libroCreator;
+
+    public LibroEntity crear(CrearLibroRequest crearLibroRequest) {
+        if (libroRepository.existsById(new LibroId(crearLibroRequest.getIsbn()))) { // al tener id compuesto tengo que
+                                                                                    // envolverlo con new LibroId, ya
+                                                                                    // que no es string
+            throw new RuntimeException("libro existente");
+        }
+        LibroEntity nuevoLibro = libroCreator.crearLibro(crearLibroRequest);
+
+        return libroRepository.save(nuevoLibro);
+    }
+
+    public LibroEntity prestar(String isbn, String amigo) {
+        // 1. Busco el libro
+        LibroEntity libro = libroRepository.findById(new LibroId(isbn))
+                .orElseThrow(() -> new RuntimeException("Libro no encontrado"));
+        // 2. Seteo el cambio de estado (patrónn State)
+
+
+        libro.getEstado().prestar(libro,amigo);
+        // 3. Lo escribo en la base
+        return libroRepository.save(libro);
+    }
+
+    public LibroEntity devolver(String isbn) {
+        LibroEntity libro = libroRepository.findById(new LibroId(isbn))
+                .orElseThrow(() -> new RuntimeException("Libro no encontrado"));
+        libro.getEstado().devolver(libro);
+        return libroRepository.save(libro);
+    }
+
+    public List <LibroEntity> listarTodos(){
+        List <LibroEntity> listar = libroRepository.findAll();
+        return listar;
+    }
+}
