@@ -1,7 +1,7 @@
 package com.maurspi.book_core.factory.impl;
 
 import org.springframework.stereotype.Component;
-import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.entities.LibroEntity;
 import com.maurspi.book_core.entities.pk.LibroId;
 import com.maurspi.book_core.enums.Categoria;
@@ -16,7 +16,7 @@ public class LibroCreator implements ILibroCreator{
    // ...
 
     @Override
-    public LibroEntity crearLibro(CrearLibroRequest request) {
+    public LibroEntity crearLibro(LibroRequest request) {
       return LibroEntity.builder()
         .id(new LibroId(request.getIsbn()))
         .titulo(request.getTitulo())

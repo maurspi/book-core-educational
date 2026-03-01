@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.entities.LibroEntity;
 import com.maurspi.book_core.entities.pk.LibroId;
 import com.maurspi.book_core.factory.impl.LibroCreator;
@@ -21,7 +21,7 @@ public class LibroService {
     private final LibroRepository libroRepository; // final para que funque la anotación @RequiredArgsConstructor
     private final LibroCreator libroCreator;
 
-    public LibroEntity crear(CrearLibroRequest crearLibroRequest) {
+    public LibroEntity crear(LibroRequest crearLibroRequest) {
         if (libroRepository.existsById(new LibroId(crearLibroRequest.getIsbn()))) { // al tener id compuesto tengo que
                                                                                     // envolverlo con new LibroId, ya
                                                                                     // que no es string

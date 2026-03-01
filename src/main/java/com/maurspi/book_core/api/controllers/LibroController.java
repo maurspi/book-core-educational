@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.maurspi.book_core.api.contracts.LibroContract;
-import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.api.response.LibroListadoResponse;
 import com.maurspi.book_core.entities.LibroEntity;
 import com.maurspi.book_core.services.LibroService;
@@ -25,7 +25,7 @@ public class LibroController implements LibroContract{
    
 
     @Override
-    public ResponseEntity<LibroEntity> crear(@Valid CrearLibroRequest crearLibroRequest) {
+    public ResponseEntity<LibroEntity> crear(@Valid LibroRequest crearLibroRequest) {
         
         LibroEntity libroNuevo = libroService.crear(crearLibroRequest);
         

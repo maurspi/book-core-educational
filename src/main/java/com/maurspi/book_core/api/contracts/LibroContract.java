@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.api.response.LibroListadoResponse;
 import com.maurspi.book_core.entities.LibroEntity;
 
@@ -21,7 +21,7 @@ import jakarta.validation.Valid;
 public interface LibroContract { // Patrón Contract First. Defino el qué y como se llama desde afuera(http)
 
     @PostMapping
-    public ResponseEntity<LibroEntity> crear(@RequestBody @Valid CrearLibroRequest crearLibroRequest);
+    public ResponseEntity<LibroEntity> crear(@RequestBody @Valid LibroRequest crearLibroRequest);
 
     @PutMapping("/{isbn}/prestar")
     public ResponseEntity<LibroEntity> prestar(@PathVariable String isbn, @RequestParam String amigo);
