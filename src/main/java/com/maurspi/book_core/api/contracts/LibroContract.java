@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.maurspi.book_core.api.request.CrearLibroRequest;
 import com.maurspi.book_core.api.response.LibroListadoResponse;
@@ -31,4 +32,6 @@ public interface LibroContract { // Patrón Contract First. Defino el qué y com
 
     @GetMapping("/listar")
     public List<LibroListadoResponse> listarTodos();
+
+    
 }

@@ -7,7 +7,7 @@ public enum BookCoreErrorCode {
     LIBRO_YA_PRESTADO("LIB-001", "El libro ya se encuentra prestado"),
     LIBRO_NO_ENCONTRADO("LIB-002", "No existe un libro con ese ISBN"),
     LIBRO_DISPONIBLE("LIB-003", "El libro se encuentra disponible"),
-
+    ARCHIVO_VACIO("LIB-004", "Archivo sin datos"),
     ERROR_GENERICO("GEN-001", "Ocurrió un error inesperado");
 
     private final String code;
