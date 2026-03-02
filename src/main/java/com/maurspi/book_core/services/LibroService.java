@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.entities.LibroEntity;
@@ -82,4 +83,6 @@ public class LibroService {
         List <LibroEntity> listar = libroRepository.findAll();
         return listar;
     }
+
+   
 }
