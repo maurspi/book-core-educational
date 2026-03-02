@@ -1,5 +1,6 @@
 package com.maurspi.book_core.services;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -30,6 +31,32 @@ public class LibroService {
         LibroEntity nuevoLibro = libroCreator.crearLibro(crearLibroRequest);
 
         return libroRepository.save(nuevoLibro);
+    }
+    // Método para guardar un lote completo de libros
+    public List<LibroEntity> guardarLote(List<LibroRequest> listaRequest) {
+        
+        List<LibroEntity> librosNuevos = new ArrayList<>();
+
+        for (LibroRequest request : listaRequest) {
+            
+            // 1. Si el libro ya existe paso de largo
+            if (libroRepository.existsById(new LibroId(request.getIsbn()))) {
+                continue; 
+            }
+
+            // 2. Con el factory creo un libro de la petición.
+            LibroEntity nuevaEntidad = libroCreator.crearLibro(request);
+            
+            // 3. Agrego libros.
+            librosNuevos.add(nuevaEntidad);
+        }
+
+        //4. Guardo todo el bloque de libros.
+        if (!librosNuevos.isEmpty()) {
+            return libroRepository.saveAll(librosNuevos);
+        }
+        
+        return librosNuevos; 
     }
 
     public LibroEntity prestar(String isbn, String amigo) {

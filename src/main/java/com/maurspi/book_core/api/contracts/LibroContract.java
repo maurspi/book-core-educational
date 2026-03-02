@@ -1,5 +1,4 @@
 package com.maurspi.book_core.api.contracts;
-
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -31,4 +30,7 @@ public interface LibroContract { // Patrón Contract First. Defino el qué y com
 
     @GetMapping("/listar")
     public List<LibroListadoResponse> listarTodos();
+
+    @PostMapping("/batch") //ESCUCHO AL BACK QUE ME MANDA LOS DATOS PROCESADO EN JSON
+    public ResponseEntity <List<LibroEntity>> subirLote (@RequestBody @Valid List<LibroRequest>libroListaRequest);
 }

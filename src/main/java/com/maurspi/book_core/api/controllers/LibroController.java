@@ -65,5 +65,14 @@ public class LibroController implements LibroContract{
 
         return nuevaLista;
     }
+
+   @Override
+   public ResponseEntity<List<LibroEntity>> subirLote(@Valid List<LibroRequest> libroListaRequest) {
+
+    List<LibroEntity> subirBloque = libroService.guardarLote(libroListaRequest);
+    
+    return ResponseEntity.ok(subirBloque);
+
+   }
     
 }
