@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class CrearLibroRequest {
+public class LibroRequest {
     @NotBlank(message = "El ISBN es obligatorio")
     private String isbn;
     @NotBlank(message = "El título es obligatorio")

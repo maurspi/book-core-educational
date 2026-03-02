@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.maurspi.book_core.api.contracts.LibroContract;
-import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.api.response.LibroListadoResponse;
 import com.maurspi.book_core.entities.LibroEntity;
 import com.maurspi.book_core.enums.BookCoreErrorCode;
@@ -24,8 +24,8 @@ public class LibroController implements LibroContract {
     private final LibroService libroService;
 
     @Override
-    public ResponseEntity<LibroEntity> crear(@Valid CrearLibroRequest crearLibroRequest) {
-
+    public ResponseEntity<LibroEntity> crear(@Valid LibroRequest crearLibroRequest) {
+        
         LibroEntity libroNuevo = libroService.crear(crearLibroRequest);
 
         return ResponseEntity.ok(libroNuevo);
@@ -65,5 +65,13 @@ public class LibroController implements LibroContract {
         return nuevaLista;
     }
 
- 
+   @Override
+   public ResponseEntity<List<LibroEntity>> subirLote(@Valid List<LibroRequest> libroListaRequest) {
+
+    List<LibroEntity> subirBloque = libroService.guardarLote(libroListaRequest);
+    
+    return ResponseEntity.ok(subirBloque);
+
+   }
+    
 }

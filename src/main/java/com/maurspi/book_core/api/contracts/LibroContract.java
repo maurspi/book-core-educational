@@ -1,5 +1,4 @@
 package com.maurspi.book_core.api.contracts;
-
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -12,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.maurspi.book_core.api.request.CrearLibroRequest;
+import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.api.response.LibroListadoResponse;
 import com.maurspi.book_core.entities.LibroEntity;
 
@@ -22,7 +21,7 @@ import jakarta.validation.Valid;
 public interface LibroContract { // Patrón Contract First. Defino el qué y como se llama desde afuera(http)
 
     @PostMapping
-    public ResponseEntity<LibroEntity> crear(@RequestBody @Valid CrearLibroRequest crearLibroRequest);
+    public ResponseEntity<LibroEntity> crear(@RequestBody @Valid LibroRequest crearLibroRequest);
 
     @PutMapping("/{isbn}/prestar")
     public ResponseEntity<LibroEntity> prestar(@PathVariable String isbn, @RequestParam String amigo);
@@ -33,5 +32,6 @@ public interface LibroContract { // Patrón Contract First. Defino el qué y com
     @GetMapping("/listar")
     public List<LibroListadoResponse> listarTodos();
 
-    
+    @PostMapping("/batch") //ESCUCHO AL BACK QUE ME MANDA LOS DATOS PROCESADO EN JSON
+    public ResponseEntity <List<LibroEntity>> subirLote (@RequestBody @Valid List<LibroRequest>libroListaRequest);
 }
