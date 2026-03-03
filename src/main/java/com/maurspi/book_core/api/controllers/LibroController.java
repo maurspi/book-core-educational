@@ -46,7 +46,7 @@ public class LibroController implements LibroContract {
         return ResponseEntity.ok(libroService.devolver(isbn));
     }
 
-    @Override
+ @Override
     public List<LibroListadoResponse> listarTodos() {
         
         List<LibroEntity> entidades = libroService.listarTodos();
