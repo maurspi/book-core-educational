@@ -18,7 +18,7 @@ import lombok.*;
 
 @Data
 @Entity
-@NoArgsConstructor // ⚠️ OBLIGATORIO para JPA (Hibernate necesita crear instancias vacías)
+@NoArgsConstructor 
 @AllArgsConstructor 
 @Builder //Conversa con el Creator
 @Table(name = "libros")
