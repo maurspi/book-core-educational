@@ -32,5 +32,5 @@ public interface LibroContract { // Patrón Contract First. Defino el qué y com
     public List<LibroListadoResponse> listarTodos();
 
     @PostMapping("/batch") //ESCUCHO AL BACK QUE ME MANDA LOS DATOS PROCESADO EN JSON
-    public ResponseEntity <List<LibroEntity>> subirLote (@RequestBody @Valid List<LibroRequest>libroListaRequest);
+    public ResponseEntity <List<LibroListadoResponse>> subirLote (@RequestBody @Valid List<LibroRequest>libroListaRequest);
 }
