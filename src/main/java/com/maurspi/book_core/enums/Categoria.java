@@ -18,7 +18,7 @@ public enum Categoria {
         this.descripcion = descripcion;
     }
     
-    // Método helper por si alguna vez necesitas buscar por texto
+    // Método helper por si alguna vez necesitas buscar por texto.
     public static Categoria fromString(String texto) {
         for (Categoria c : Categoria.values()) {
             if (c.descripcion.equalsIgnoreCase(texto) || c.name().equalsIgnoreCase(texto)) {
