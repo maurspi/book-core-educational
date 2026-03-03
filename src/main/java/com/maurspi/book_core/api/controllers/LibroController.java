@@ -10,8 +10,7 @@ import com.maurspi.book_core.api.contracts.LibroContract;
 import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.api.response.LibroListadoResponse;
 import com.maurspi.book_core.entities.LibroEntity;
-import com.maurspi.book_core.enums.BookCoreErrorCode;
-import com.maurspi.book_core.exceptions.business.LibroDisponibilidadErrors;
+import com.maurspi.book_core.mappers.LibroMapper;
 import com.maurspi.book_core.services.LibroService;
 
 import jakarta.validation.Valid;
@@ -22,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 public class LibroController implements LibroContract {
 
     private final LibroService libroService;
+    private final LibroMapper libroMapper;
 
     @Override
     public ResponseEntity<LibroEntity> crear(@Valid LibroRequest crearLibroRequest) {
@@ -46,31 +46,24 @@ public class LibroController implements LibroContract {
         return ResponseEntity.ok(libroService.devolver(isbn));
     }
 
-    @Override
+ @Override
     public List<LibroListadoResponse> listarTodos() {
-        // 1. Traemos la caja de entidades
-        List<LibroEntity> listarLibros = libroService.listarTodos();
+        
+        List<LibroEntity> entidades = libroService.listarTodos();
 
-        // 2. Transformamos la caja (Stream)
-        List<LibroListadoResponse> nuevaLista = listarLibros.stream()
-                .map(libro -> {
-                    return LibroListadoResponse.builder()
-                            .isbn(libro.getId().getIsbn()) // ISBN del ID compuesto
-                            .autor(libro.getAutor())
-                            .titulo(libro.getTitulo())
-                            .build();
-                })
+        // Opción con Stream si tu mapper no tiene método para listas
+        return entidades.stream()
+                .map(libroMapper::toResponse) // Referencia al método del mapper
                 .toList();
-
-        return nuevaLista;
     }
-
+    
    @Override
-   public ResponseEntity<List<LibroEntity>> subirLote(@Valid List<LibroRequest> libroListaRequest) {
+   public ResponseEntity<List<LibroListadoResponse>> subirLote(@Valid List<LibroRequest> libroListaRequest) {
 
     List<LibroEntity> subirBloque = libroService.guardarLote(libroListaRequest);
+    List<LibroListadoResponse> response = libroMapper.toResponseList(subirBloque);
     
-    return ResponseEntity.ok(subirBloque);
+    return ResponseEntity.ok(response); //reutilizo el mapper de listarTodos
 
    }
     

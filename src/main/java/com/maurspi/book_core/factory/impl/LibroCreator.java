@@ -11,7 +11,7 @@ import com.maurspi.book_core.factory.ILibroCreator;
 public class LibroCreator implements ILibroCreator{
     //Columnas que vienen del csv
 
-    private static final String ID = "id";
+   // private static final String ID = "id";
     //...
    // ...
 
