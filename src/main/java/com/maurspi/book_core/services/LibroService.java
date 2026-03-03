@@ -56,7 +56,7 @@ public class LibroService {
         if (!librosNuevos.isEmpty()) {
             return libroRepository.saveAll(librosNuevos);
         }
-        
+        //devolver el listado de libros insertados, al igual que listar()
         return librosNuevos; 
     }
 
