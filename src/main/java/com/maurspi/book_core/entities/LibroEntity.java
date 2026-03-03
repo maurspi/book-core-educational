@@ -25,12 +25,11 @@ import lombok.*;
 public class LibroEntity { //Anemic Domain Model, estudiar: https://www.paradigmadigital.com/dev/antipatron-modelos-anemicos-regreso-inicios/
 
     @EmbeddedId
-    private LibroId id; // Traigo id, envuelvo la id en otra clase para darle robustez y no equivocarme
-                        // con otros ids. Domain Driven Design (DDD)
-
+    private LibroId id; // Traigo id, envuelvo la id en otra clase para darle robustez y no equivocarme con otros ids. Domain Driven Design (DDD)
     private String titulo;
     private String autor;
     private String editorial;
+    
     @Enumerated(EnumType.STRING)
     private Categoria categoria;// Enum para el Factory (Novela, Tecnico, etc)
 
@@ -43,15 +42,5 @@ public class LibroEntity { //Anemic Domain Model, estudiar: https://www.paradigm
     @Embedded
     @Builder.Default 
     private DatosPrestamo datosPrestamo = new DatosPrestamo(); //inicio para evitar nullpointer
-
-    // --- Métodos de Comportamiento (Delegación con patrón de estado) ---
-    /* 
-    public void prestar(String amigo) {
-        // Delegamos al objeto Estado
-        this.estado.prestar(this, amigo);
-    }
-
-    public void devolver() {
-        this.estado.devolver(this);
-    }  */ 
+ 
 }

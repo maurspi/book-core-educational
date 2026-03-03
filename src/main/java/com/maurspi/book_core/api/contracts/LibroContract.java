@@ -9,9 +9,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.multipart.MultipartFile;
+
 
 import com.maurspi.book_core.api.request.LibroRequest;
+import com.maurspi.book_core.api.response.CargaMasivaResponse;
 import com.maurspi.book_core.api.response.LibroListadoResponse;
 import com.maurspi.book_core.entities.LibroEntity;
 
@@ -33,5 +34,5 @@ public interface LibroContract { // Patrón Contract First. Defino el qué y com
     public List<LibroListadoResponse> listarTodos();
 
     @PostMapping("/batch") //ESCUCHO AL BACK QUE ME MANDA LOS DATOS PROCESADO EN JSON
-    public ResponseEntity <List<LibroListadoResponse>> subirLote (@RequestBody @Valid List<LibroRequest>libroListaRequest);
+    public ResponseEntity <CargaMasivaResponse> subirLote (@RequestBody @Valid List<LibroRequest>libroListaRequest);
 }

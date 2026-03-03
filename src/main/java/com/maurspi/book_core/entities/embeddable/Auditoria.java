@@ -5,7 +5,8 @@ import java.time.LocalDateTime;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 
-public class Auditoria {
+public class Auditoria { // Al momento de dar uso a esta clase, implementar token , usuario y rol
+
     private LocalDateTime fechaCreacion;
     private LocalDateTime fechaModificacion;
     private String usuarioModificacion;

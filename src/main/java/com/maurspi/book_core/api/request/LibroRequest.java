@@ -9,6 +9,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+
+//Request para insertar libro a mano, sin listado csv
 public class LibroRequest {
     @NotBlank(message = "El ISBN es obligatorio")
     private String isbn;
