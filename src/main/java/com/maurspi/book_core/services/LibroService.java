@@ -44,8 +44,8 @@ public class LibroService {
     public record ResultadoLote(List<LibroEntity> paraGuardar, List<LibroRequest> repetidos) {
     }
 
-    public ResultadoLote guardarLote(List<LibroRequest> listaRequest) {
-
+    public ResultadoLote guardarLote(List<LibroRequest> listaRequest) { //Este contiene lógica de negocio, no es facade
+                                                                        //a diferencia de crear()que solo orquesta.
         List<LibroEntity> librosNuevos = new ArrayList<>();
         List<LibroRequest> librosRepetidos = new ArrayList<>();
 
@@ -66,14 +66,16 @@ public class LibroService {
             // Lo anotamos en nuestra libreta temporal para acordarnos en la próxima vuelta
             isbnsVistosEnCSV.add(isbnActual);
 
-            // 2. FILTRO DE BASE DE DATOS: ¿Ya existe guardado de antes?
+            // 2. Valido que en la base esten los libros.
 
             if (libroRepository.existsById(new LibroId(isbnActual))) {
                 librosRepetidos.add(request); // A la lista de rechazados (solo entrará 1 vez)
                 continue;
             }
 
-            // 3. PASÓ TODOS LOS FILTROS: Es un libro 100% nuevo
+            
+            // **** FACTORY METHOD ****
+            // Delego la creación al creator ahorrandome instanciación new LibroEntity(...)
             LibroEntity nuevaEntidad = libroCreator.crearLibro(request);
             librosNuevos.add(nuevaEntidad);
         }
@@ -90,8 +92,10 @@ public class LibroService {
         // 1. Busco el libro
         LibroEntity libro = libroRepository.findById(new LibroId(isbn))
                 .orElseThrow(() -> new LibroErrors(BookCoreErrorCode.LIBRO_NO_ENCONTRADO));
-        // 2. Seteo el cambio de estado (patrónn State)
-        libro.getEstado().prestar(libro, amigo);
+       
+                libro.getEstado().prestar(libro, amigo);   // 2. Seteo el cambio de estado (patrónn State)
+                //     ↑          ↑
+                //   Estado    Comportamiento
         
         // 3. Updateo
         return libroRepository.save(libro);
@@ -101,7 +105,8 @@ public class LibroService {
         LibroEntity libro = libroRepository.findById(new LibroId(isbn))
                 .orElseThrow(() -> new LibroErrors(BookCoreErrorCode.LIBRO_NO_ENCONTRADO));
         
-        libro.getEstado().devolver(libro); //Devuelvo
+        libro.getEstado().devolver(libro); //Devuelvo 
+                                                       // 2. Seteo el cambio de estado (patrónn State)
         return libroRepository.save(libro);
     }
 

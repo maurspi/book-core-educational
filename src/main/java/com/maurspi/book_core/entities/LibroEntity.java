@@ -38,7 +38,6 @@ public class LibroEntity { //Anemic Domain Model, estudiar: https://www.paradigm
     @Column(name="estado_actual")
     private EstadoLibro estado; //interfaz de comportamiento.-
 
-    // -- PATRÓN DE COMPOSICIÓN
     @Embedded
     @Builder.Default 
     private DatosPrestamo datosPrestamo = new DatosPrestamo(); //inicio para evitar nullpointer

@@ -26,8 +26,8 @@ public class DisponibleState implements EstadoLibro {
         // NO preguntes si es nulo.
         // NO intentes limpiar nada (porque no hay nada que limpiar).
         // NO cambies el estado (porque ya es el correcto).
-
-        // Simplemente di: "¡Oiga! Ya lo tengo yo, no me lo puede devolver".
+        
+        //LIBRO YA DEVUELTO
         throw new LibroErrors(BookCoreErrorCode.LIBRO_DISPONIBLE);
     }
     @Override
