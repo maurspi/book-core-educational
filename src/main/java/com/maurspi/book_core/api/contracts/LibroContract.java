@@ -2,6 +2,7 @@ package com.maurspi.book_core.api.contracts;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,4 +36,7 @@ public interface LibroContract { // Patrón Contract First. Defino el qué y com
 
     @PostMapping("/batch") //ESCUCHO AL BACK QUE ME MANDA LOS DATOS PROCESADO EN JSON
     public ResponseEntity <CargaMasivaResponse> subirLote (@RequestBody @Valid List<LibroRequest>libroListaRequest);
+
+    @DeleteMapping("/todos")
+    ResponseEntity<Void> eliminarTodos();
 }

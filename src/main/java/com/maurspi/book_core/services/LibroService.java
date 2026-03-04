@@ -5,13 +5,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import com.maurspi.book_core.api.request.LibroRequest;
 import com.maurspi.book_core.entities.LibroEntity;
 import com.maurspi.book_core.entities.pk.LibroId;
 import com.maurspi.book_core.enums.BookCoreErrorCode;
-import com.maurspi.book_core.exceptions.business.LibroDisponibilidadErrors;
+import com.maurspi.book_core.exceptions.BookCoreException;
+import com.maurspi.book_core.exceptions.business.LibroErrors;
 import com.maurspi.book_core.factory.impl.LibroCreator;
 import com.maurspi.book_core.repositories.LibroRepository;
 
@@ -30,7 +32,7 @@ public class LibroService {
         if (libroRepository.existsById(new LibroId(crearLibroRequest.getIsbn()))) { // al tener id compuesto tengo que
                                                                                     // envolverlo con new LibroId, ya
                                                                                     // que no es string
-            throw new LibroDisponibilidadErrors(BookCoreErrorCode.LIBRO_EXISTENTE);
+            throw new LibroErrors(BookCoreErrorCode.LIBRO_EXISTENTE);
         }
         LibroEntity nuevoLibro = libroCreator.crearLibro(crearLibroRequest);
 
@@ -87,7 +89,7 @@ public class LibroService {
     public LibroEntity prestar(String isbn, String amigo) {
         // 1. Busco el libro
         LibroEntity libro = libroRepository.findById(new LibroId(isbn))
-                .orElseThrow(() -> new LibroDisponibilidadErrors(BookCoreErrorCode.LIBRO_NO_ENCONTRADO));
+                .orElseThrow(() -> new LibroErrors(BookCoreErrorCode.LIBRO_NO_ENCONTRADO));
         // 2. Seteo el cambio de estado (patrónn State)
         libro.getEstado().prestar(libro, amigo);
         
@@ -97,7 +99,7 @@ public class LibroService {
 
     public LibroEntity devolver(String isbn) {
         LibroEntity libro = libroRepository.findById(new LibroId(isbn))
-                .orElseThrow(() -> new LibroDisponibilidadErrors(BookCoreErrorCode.LIBRO_NO_ENCONTRADO));
+                .orElseThrow(() -> new LibroErrors(BookCoreErrorCode.LIBRO_NO_ENCONTRADO));
         
         libro.getEstado().devolver(libro); //Devuelvo
         return libroRepository.save(libro);
@@ -107,5 +109,18 @@ public class LibroService {
         List<LibroEntity> listar = libroRepository.findAll();
         return listar;
     }
+    @Transactional
+public void eliminarTodos() {
+    try {
+        libroRepository.deleteAllInBatch();
+    } catch (DataIntegrityViolationException e) {
+        // Capturamos el error de base de datos (ej. claves foráneas)
+        // y lanzamos tu excepción controlada con el nuevo Enum
+        throw new LibroErrors(BookCoreErrorCode.ERROR_ELIMINACION);
+    } catch (Exception e) {
+        // Un "catch-all" para cualquier otro problema raro
+        throw new LibroErrors(BookCoreErrorCode.ERROR_GENERICO);
+    }
+}
 
 }
