@@ -10,7 +10,8 @@ public enum BookCoreErrorCode {
     LIBRO_DISPONIBLE("LIB-003", "El libro se encuentra disponible"),
     ARCHIVO_VACIO("LIB-004", "Archivo sin datos"),
     ERROR_GENERICO("GEN-001", "Ocurrió un error inesperado"),
-    LIBRO_EXISTENTE("LIB-005","El libro se encuentra registrado en nuestro sistema");
+    LIBRO_EXISTENTE("LIB-005","El libro se encuentra registrado en nuestro sistema"),
+    ERROR_ELIMINACION("LIB-006", "No se pudieron eliminar los libros debido a un conflicto de integridad en la base de datos");
 
     private final String code;
     private final String message;

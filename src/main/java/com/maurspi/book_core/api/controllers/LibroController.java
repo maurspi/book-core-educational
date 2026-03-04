@@ -66,4 +66,12 @@ public class LibroController implements LibroContract {
         return ResponseEntity.ok(libroMapper.toCargaMasivaResponse(resultado));
 
     }
+    @Override
+    public ResponseEntity<Void> eliminarTodos() {
+        // Delegamos la acción al servicio
+        libroService.eliminarTodos();
+        
+        // Retornamos 204 No Content confirmando el éxito
+        return ResponseEntity.noContent().build();
+    }
 }

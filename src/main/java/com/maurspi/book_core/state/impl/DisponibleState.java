@@ -4,7 +4,7 @@ package com.maurspi.book_core.state.impl;
 import com.maurspi.book_core.entities.LibroEntity;
 import com.maurspi.book_core.entities.embeddable.DatosPrestamo;
 import com.maurspi.book_core.enums.BookCoreErrorCode;
-import com.maurspi.book_core.exceptions.business.LibroDisponibilidadErrors;
+import com.maurspi.book_core.exceptions.business.LibroErrors;
 import com.maurspi.book_core.state.EstadoLibro;
 
 public class DisponibleState implements EstadoLibro {
@@ -28,7 +28,7 @@ public class DisponibleState implements EstadoLibro {
         // NO cambies el estado (porque ya es el correcto).
 
         // Simplemente di: "¡Oiga! Ya lo tengo yo, no me lo puede devolver".
-        throw new LibroDisponibilidadErrors(BookCoreErrorCode.LIBRO_DISPONIBLE);
+        throw new LibroErrors(BookCoreErrorCode.LIBRO_DISPONIBLE);
     }
     @Override
     public String getDatos() {
