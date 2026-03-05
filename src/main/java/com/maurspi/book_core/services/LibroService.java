@@ -56,9 +56,8 @@ public class LibroService {
 
             String isbnActual = request.getIsbn();
 
-            // 1. FILTRO DE ARCHIVO: ¿Ya procesamos este ISBN en una fila anterior del CSV?
-            // Si es así, lo saltamos por completo para que no se duplique en el JSON de
-            // respuesta.
+            //1. Evito duplicados de isbn
+
             if (isbnsVistosEnCSV.contains(isbnActual)) {
                 continue;
             }
@@ -66,10 +65,10 @@ public class LibroService {
             // Lo anotamos en nuestra libreta temporal para acordarnos en la próxima vuelta
             isbnsVistosEnCSV.add(isbnActual);
 
-            // 2. Valido que en la base esten los libros.
+            // 2. Reviso si esta en la base, de estar sigue de largo.
 
             if (libroRepository.existsById(new LibroId(isbnActual))) {
-                librosRepetidos.add(request); // A la lista de rechazados (solo entrará 1 vez)
+                librosRepetidos.add(request); 
                 continue;
             }
 

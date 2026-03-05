@@ -3,8 +3,6 @@ spring:
     name: book-core
 
   datasource:
-    # ⚠️ IMPORTANTE: Aquí di un ENTER después de 'true'. 
-    # Asegúrate de que 'username' esté alineado verticalmente con 'url'.
     url: jdbc:mysql://localhost:3306/biblioteca?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
     password: root
@@ -15,7 +13,7 @@ spring:
       ddl-auto: update # Crea las tablas si no existen
     show-sql: true
     properties:
-      "[hibernate.format_sql]": true  <-- ✅ Corchetes y comillas
+      "[hibernate.format_sql]": true  
 
 server:
   port: 8080
