@@ -868,7 +868,7 @@ spring:
 
 ## 👨‍💻 Autor
 
-**Mauricio Spina**
+**Mauricio Spirilis**
 - GitHub: [@maurspi](https://github.com/maurspi)
 - Proyecto: Sistema de Gestión de Biblioteca con Patrones de Diseño
 
