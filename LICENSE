@@ -1,0 +1,38 @@
+MIT License - Versión Educativa
+
+Copyright (c) 2024 Mauricio Spirilis
+
+Este proyecto fue desarrollado con fines educativos y académicos para demostrar
+la implementación de patrones de diseño y arquitectura de microservicios con
+Spring Boot.
+
+Por la presente se concede permiso, libre de cargos, a cualquier persona que
+obtenga una copia de este software y de los archivos de documentación asociados
+(el "Software"), para utilizar el Software sin restricción, incluyendo sin
+limitación los derechos a usar, copiar, modificar, fusionar, publicar,
+distribuir, sublicenciar, y/o vender copias del Software, y a permitir a las
+personas a las que se les proporcione el Software a hacer lo mismo, sujeto a
+las siguientes condiciones:
+
+El aviso de copyright anterior y este aviso de permiso se incluirán en todas
+las copias o partes sustanciales del Software.
+
+PROPÓSITO EDUCATIVO:
+Este código está disponible específicamente para:
+✓ Aprendizaje de patrones de diseño (Factory, Builder, Singleton, State, etc.)
+✓ Estudio de arquitectura de microservicios
+✓ Referencia en cursos de Spring Boot y Java
+✓ Proyectos académicos y de investigación
+✓ Portfolios de estudiantes y desarrolladores
+
+ATRIBUCIÓN:
+Si utilizas este código en proyectos educativos o académicos, se agradece la
+atribución mencionando al autor original.
+
+EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
+IMPLÍCITA, INCLUYENDO PERO NO LIMITADO A GARANTÍAS DE COMERCIALIZACIÓN,
+IDONEIDAD PARA UN PROPÓSITO PARTICULAR Y NO INFRACCIÓN. EN NINGÚN CASO LOS
+AUTORES O TITULARES DEL COPYRIGHT SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN,
+DAÑOS U OTRAS RESPONSABILIDADES, YA SEA EN UNA ACCIÓN DE CONTRATO, AGRAVIO O
+CUALQUIER OTRO MOTIVO, DERIVADAS DE, FUERA DE O EN CONEXIÓN CON EL SOFTWARE O
+SU USO U OTRO TIPO DE ACCIONES EN EL SOFTWARE.

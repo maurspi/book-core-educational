@@ -1,4 +1,12 @@
-# 📚 Book Core - Módulo de Lógica de Negocio (Versión Educativa)
+# 📚 Book Core - Módulo de Lógica de Negocio
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Educational](https://img.shields.io/badge/Purpose-Educational-blue.svg)](LICENSE)
+[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.java.net/projects/jdk/21/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-green.svg)](https://spring.io/projects/spring-boot)
+
+> **📚 Versión Educativa**: Este repositorio contiene código con fines académicos y de aprendizaje.
+> Ver [LICENSE](LICENSE) para más detalles sobre el uso educativo.
 
 ## 📖 Descripción
 
@@ -6,7 +14,7 @@
 
 Este módulo implementa múltiples patrones de diseño (Factory Method, Builder, Singleton, State, Adapter) siguiendo principios SOLID y arquitectura limpia.
 
-**💡 Nota Importante**: Este proyecto utiliza **SQL en Docker** para facilitar la configuración del entorno de desarrollo. No requiere instalación local de PostgreSQL.
+**💡 Nota Importante**: Este proyecto utiliza **PostgreSQL en Docker** para facilitar la configuración del entorno de desarrollo. No requiere instalación local de PostgreSQL.
 
 ---
 
@@ -155,7 +163,7 @@ brew install postgresql@14
 sudo -u postgres createdb biblioteca_db
 ```
 
-### 2. Archivo de Configuración ---- AJUSTAR CADA UNO EN SU COMPUTADORA
+### 2. Archivo de Configuración
 
 Edita `src/main/resources/application.yml`:
 
@@ -194,8 +202,8 @@ logging:
 ### Opción 1: Usando Maven
 
 ```bash
-# 1. Clonar el repositorio (si aplica)
-git clone <url-del-repositorio>
+# 1. Clonar el repositorio
+git clone https://github.com/maurspi/book-core.git
 cd book-core
 
 # 2. Compilar el proyecto
@@ -205,13 +213,275 @@ mvn clean install
 mvn spring-boot:run
 ```
 
-### Opción 2: Usando IDE (IntelliJ IDEA / Eclipse)
+### Opción 2: Usando Visual Studio Code (Recomendado)
+
+#### Paso 1: Instalar Extensiones Necesarias
+
+En VS Code, instala las siguientes extensiones:
+
+1. **Extension Pack for Java** (Microsoft)
+   - Incluye: Language Support, Debugger, Test Runner, Maven, Project Manager
+   - ID: `vscjava.vscode-java-pack`
+
+2. **Spring Boot Extension Pack** (VMware)
+   - Incluye: Spring Boot Tools, Spring Initializr, Spring Boot Dashboard
+   - ID: `vmware.vscode-boot-dev-pack`
+
+3. **Docker** (Microsoft) - Opcional pero recomendado
+   - ID: `ms-azuretools.vscode-docker`
+
+**Instalación rápida:**
+```bash
+# Desde la terminal de VS Code (Ctrl + `)
+code --install-extension vscjava.vscode-java-pack
+code --install-extension vmware.vscode-boot-dev-pack
+code --install-extension ms-azuretools.vscode-docker
+```
+
+O busca "Extension Pack for Java" en la pestaña de extensiones (Ctrl + Shift + X).
+
+#### Paso 2: Abrir el Proyecto
+
+```bash
+# Opción A: Desde la terminal
+cd /ruta/a/book-core
+code .
+
+# Opción B: Desde VS Code
+# File → Open Folder → Seleccionar carpeta book-core
+```
+
+#### Paso 3: Configurar Java 21
+
+VS Code detectará automáticamente el proyecto Maven. Asegúrate de tener Java 21:
+
+```bash
+# Verificar versión de Java
+java -version
+# Debe mostrar: openjdk version "21.x.x"
+```
+
+Si no tienes Java 21:
+- **Windows**: Descargar de [Adoptium](https://adoptium.net/)
+- **Mac**: `brew install openjdk@21`
+- **Linux**: `sudo apt install openjdk-21-jdk`
+
+En VS Code, presiona `Ctrl + Shift + P` y busca:
+```
+Java: Configure Java Runtime
+```
+Selecciona Java 21 como versión del proyecto.
+
+#### Paso 4: Configurar PostgreSQL con Docker
+
+##### Opción A: Usando Docker Compose desde VS Code
+
+1. Crea `docker-compose.yml` en la raíz del proyecto (si no existe)
+2. Click derecho en el archivo → **Compose Up**
+3. O desde terminal integrada (Ctrl + `):
+
+```bash
+docker-compose up -d
+```
+
+##### Opción B: Usando la Extensión Docker
+
+1. Abrir panel Docker (ícono de ballena en barra lateral)
+2. Click en **Containers** → Click derecho → **Run**
+3. O ejecutar desde terminal:
+
+```bash
+docker run -d \
+  --name biblioteca-postgres \
+  -e POSTGRES_DB=biblioteca_db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=password \
+  -p 5432:5432 \
+  postgres:14
+```
+
+#### Paso 5: Configurar `application.yml`
+
+Abre `src/main/resources/application.yml` y ajusta:
+
+```yaml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/biblioteca_db
+    username: postgres
+    password: password
+```
+
+#### Paso 6: Ejecutar la Aplicación
+
+##### Opción A: Usando Spring Boot Dashboard
+
+1. Abrir **Spring Boot Dashboard** (ícono de Spring en barra lateral)
+2. Verás `book-core` listado
+3. Click en el botón **▶️ (Play)** o **🐛 (Debug)**
+
+##### Opción B: Desde el Código
+
+1. Abrir `src/main/java/com/maurspi/book_core/BookCoreApplication.java`
+2. Verás botones `Run | Debug` arriba del método `main`
+3. Click en **Run** o **Debug**
+
+##### Opción C: Desde la Terminal Integrada
+
+```bash
+# Terminal integrada (Ctrl + `)
+mvn spring-boot:run
+```
+
+#### Paso 7: Verificar que Funciona
+
+Deberías ver en la consola:
+
+```
+Started BookCoreApplication in X.XXX seconds
+```
+
+Abre el navegador en: `http://localhost:8081/api/v1/libros/listar`
+
+#### 🎯 Atajos Útiles en VS Code
+
+| Atajo | Acción |
+|-------|--------|
+| `Ctrl + Shift + P` | Paleta de comandos |
+| ``Ctrl + ` `` | Terminal integrada |
+| `F5` | Iniciar debug |
+| `Shift + F5` | Detener debug |
+| `Ctrl + Shift + D` | Panel de debug |
+| `Ctrl + Shift + E` | Explorador de archivos |
+| `Ctrl + P` | Búsqueda rápida de archivos |
+
+#### 🐛 Debugging en VS Code
+
+1. Pon un **breakpoint** (click en el margen izquierdo del código)
+2. Click en **Debug** arriba del método `main`
+3. Usa los controles de debug:
+   - **Continue** (F5): Continuar ejecución
+   - **Step Over** (F10): Siguiente línea
+   - **Step Into** (F11): Entrar en método
+   - **Step Out** (Shift + F11): Salir de método
+
+#### 📝 Tareas Comunes
+
+##### Limpiar y Compilar
+
+```bash
+# En terminal integrada
+mvn clean install
+```
+
+##### Ejecutar Tests
+
+```bash
+mvn test
+```
+
+O usa la vista de **Testing** (ícono de matraz en barra lateral).
+
+##### Ver Logs de Docker
+
+```bash
+# Ver logs de PostgreSQL
+docker logs -f biblioteca-postgres
+
+# O desde la extensión Docker:
+# Click derecho en contenedor → View Logs
+```
+
+#### 🔧 Configuración Recomendada de VS Code
+
+Crea `.vscode/settings.json` en la raíz del proyecto:
+
+```json
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "spring-boot.ls.problem.application-properties.PROP_UNKNOWN_PROPERTY": "WARNING",
+  "files.exclude": {
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/target": true
+  },
+  "java.saveActions.organizeImports": true,
+  "editor.formatOnSave": true,
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java"
+  }
+}
+```
+
+Crea `.vscode/launch.json` para configuración de debug:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot-BookCoreApplication",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.maurspi.book_core.BookCoreApplication",
+      "projectName": "book-core",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}
+```
+
+#### 🆘 Troubleshooting en VS Code
+
+##### Error: "Java runtime could not be located"
+
+**Solución:**
+```
+Ctrl + Shift + P → Java: Configure Java Runtime
+```
+Selecciona Java 21 instalado.
+
+##### Error: "Cannot resolve dependencies"
+
+**Solución:**
+```
+Ctrl + Shift + P → Java: Clean Java Language Server Workspace
+```
+Luego reinicia VS Code.
+
+##### Error: "Port 8081 already in use"
+
+**Solución:**
+```bash
+# Ver qué proceso usa el puerto
+lsof -i :8081  # Mac/Linux
+netstat -ano | findstr :8081  # Windows
+
+# Matar proceso (reemplaza PID)
+kill -9 PID  # Mac/Linux
+taskkill /PID PID /F  # Windows
+```
+
+##### PostgreSQL no conecta
+
+**Solución:**
+1. Abrir extensión Docker en VS Code
+2. Verificar que contenedor `biblioteca-postgres` esté corriendo (verde)
+3. Si está rojo, click derecho → Start
+4. Ver logs: Click derecho → View Logs
+
+---
+
+### Opción 3: Usando IntelliJ IDEA / Eclipse
 
 1. Importar proyecto como "Maven Project"
 2. Esperar a que descargue dependencias
 3. Ejecutar la clase `BookCoreApplication.java`
 
-### Opción 3: Usando JAR
+### Opción 4: Usando JAR
 
 ```bash
 # 1. Compilar
@@ -598,13 +868,52 @@ spring:
 
 ## 👨‍💻 Autor
 
-Desarrollado como proyecto educativo para demostrar patrones de diseño y arquitectura limpia en Spring Boot.
+**Mauricio Spina**
+- GitHub: [@maurspi](https://github.com/maurspi)
+- Proyecto: Sistema de Gestión de Biblioteca con Patrones de Diseño
 
 ---
 
 ## 📄 Licencia
 
-Proyecto educativo - Libre para uso académico
+Este proyecto está bajo la **MIT License - Versión Educativa**.
+
+**Propósito Educativo**: Este código fue desarrollado específicamente para:
+- ✅ Aprendizaje de patrones de diseño (GoF)
+- ✅ Estudio de arquitectura de microservicios
+- ✅ Referencia en cursos de Spring Boot y Java
+- ✅ Proyectos académicos y de investigación
+- ✅ Portfolios de estudiantes y desarrolladores
+
+Ver el archivo [LICENSE](LICENSE) para más detalles.
+
+Copyright (c) 2024 Mauricio Spina
+
+---
+
+## 🙏 Reconocimientos
+
+Este proyecto fue desarrollado como trabajo académico para demostrar la
+implementación de patrones de diseño en arquitecturas de microservicios con
+Spring Boot.
+
+**Si utilizas este código en tus proyectos educativos, se agradece la atribución
+mencionando al autor original.**
+
+---
+
+## ⚖️ Uso Educativo
+
+Este código está disponible públicamente para que:
+- Profesores lo utilicen como material de enseñanza
+- Estudiantes lo estudien y aprendan de él
+- Desarrolladores lo usen como referencia
+- Sea base para proyectos académicos
+
+**Ejemplos de uso permitido:**
+- "Inspirado en el proyecto book-core de Mauricio Spina"
+- "Basado en la arquitectura de [link al repo]"
+- Incluirlo en presentaciones con atribución
 
 ---
 
