@@ -1,4 +1,4 @@
-# 📚 Book Core - Módulo de Lógica de Negocio
+# 📚 Book Core - Módulo de Lógica de Negocio (Versión Educativa)
 
 ## 📖 Descripción
 
@@ -6,7 +6,7 @@
 
 Este módulo implementa múltiples patrones de diseño (Factory Method, Builder, Singleton, State, Adapter) siguiendo principios SOLID y arquitectura limpia.
 
-**💡 Nota Importante**: Este proyecto utiliza **PostgreSQL en Docker** para facilitar la configuración del entorno de desarrollo. No requiere instalación local de PostgreSQL.
+**💡 Nota Importante**: Este proyecto utiliza **SQL en Docker** para facilitar la configuración del entorno de desarrollo. No requiere instalación local de PostgreSQL.
 
 ---
 
